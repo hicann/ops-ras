@@ -287,8 +287,11 @@ public:
 
         // Build the constant AMean factor directly in L1. The full zN buffer is
         // initialized so every padded lane has a deterministic value.
+        // Use InitConstValue rather than Fill: Fill only exists from CANN 9.0.0 on,
+        // while InitConstValue is available from CANN 8.5 and has the same
+        // implementation, so this builds on both.
         AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(l1VXEventList[l1VXListId]);
-        AscendC::Fill(l1VXTensorList[l1VXListId],
+        AscendC::InitConstValue(l1VXTensorList[l1VXListId],
             {1, static_cast<uint16_t>(L1VX_SIZE / FTSelf::BYTE_PER_C0), 0, aMeanFactor});
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(l1VXEventList[l1VXListId]);
 
