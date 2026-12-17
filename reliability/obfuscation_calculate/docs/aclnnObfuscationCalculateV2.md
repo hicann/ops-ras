@@ -130,7 +130,7 @@ aclnnStatus aclnnObfuscationCalculateV2(
         <td>y(aclTensor*)</td>
         <td>输出</td>
         <td>混淆处理后的张量。</td>
-        <td>数据类型及Shape与x相同。</td>
+        <td>数据类型及shape与x相同。</td>
         <td>FLOAT、FLOAT16、INT8、BFLOAT16</td>
         <td>ND</td>
         <td>[...,H]</td>

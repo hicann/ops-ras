@@ -23,17 +23,17 @@
 
 ## 功能说明
 
-- 接口功能：分为读密钥功能和加解密功能。读密钥功能获取spdm派生的加解密密钥并写入Device侧tensor，加解密功能使用已读取的密钥对device侧Tensor做加密/解密。
+- 接口功能：分为读密钥功能和加解密功能。读密钥功能获取SPDM派生的加解密密钥并写入Device侧Tensor，加解密功能使用已读取的密钥对Device侧Tensor做加密/解密。
 
-  读密钥：读密钥前，Host和device已经通过spdm派生了加解密密钥，且调用者已经获取到要读取的密钥的key_id。读密钥时，通过uds从KMS-proxy按key_id、alg_type、key_type获取密钥，并写入device侧的aclTensor key中。
+  读密钥：读密钥前，Host和device已经通过spdm派生了加解密密钥，且调用者已经获取到要读取的密钥的key_id。读密钥时，通过UDS从KMS-proxy按key_id、alg_type、key_type获取密钥，并写入Device侧的aclTensor key中。
 
-  加解密：加解密时，采用标准AES_CTR_128和AES_GCM_128算法计算加解密。使用的密钥为传入的device侧aclTensor key (已经由读密钥功能写入)。使用的iv和tag可由host传到device侧。
+  加解密：加解密时，采用标准AES-CTR-128和AES-GCM-128算法计算加解密。使用的密钥为传入的Device侧aclTensor key (已经由读密钥功能写入)。使用的iv和tag可由Host传到Device侧。
 
 ## 函数原型
 
 每个算子分为两段式接口，必须先调用“aclnnCryptoGetWorkspaceSize”接口获取计算所需workspace大小以及包含了算子计算流程的执行器，再调用“aclnnCrypto”接口执行计算。
 
-```c++
+```cpp
 aclnnStatus aclnnCryptoGetWorkspaceSize(
   const aclTensor      *key,
   const aclTensor      *inputText,
@@ -47,7 +47,7 @@ aclnnStatus aclnnCryptoGetWorkspaceSize(
   aclOpExecutor       **executor)
 ```
 
-```c++
+```cpp
 aclnnStatus aclnnCrypto(
   void          *workspace,
   uint64_t       workspaceSize,
@@ -127,7 +127,7 @@ aclnnStatus aclnnCrypto(
         <td>opConfig (aclTensor*)</td>
         <td>输入</td>
         <td>算子参数设置，结构为 {version, mode, alg_type, key_type, key_id, device_id}。</td>
-        <td>不支持空Tensor。version表示算子版本，取值范围为[1,2]，1表示支持A2/A3的版本，2表示支持A5的版本；mode表示算子工作模式，取值范围为[0,2]，0表示读取密钥，1表示加密模式，2表示解密模式；alg_type表示算法类型，取值范围为[1,2]，1表示AES_CTR_128算法，2表示AES_GCM_128算法；key_type表示密钥类型，取值范围为[1]，默认为1，表示密钥保存在key指向的张量内；key_id表示密钥id，取值范围为[0,UINT32_MAX]，从0开始，key_id越大说明密钥越新；device_id表示设备id，取值范围为[0,63]，从0开始</td>
+        <td>不支持空Tensor。version表示算子版本，取值范围为[1,2]，1表示支持A2/A3的版本，2表示支持A5的版本；mode表示算子工作模式，取值范围为[0,2]，0表示读取密钥，1表示加密模式，2表示解密模式；alg_type表示算法类型，取值范围为[1,2]，1表示AES-CTR-128算法，2表示AES-GCM-128算法；key_type表示密钥类型，取值范围为[1]，默认为1，表示密钥保存在key指向的张量内；key_id表示密钥id，取值范围为[0,UINT32_MAX]，从0开始，key_id越大说明密钥越新；device_id表示设备id，取值范围为[0,63]，从0开始</td>
         <td>UINT32</td>
         <td>ND</td>
         <td>任意维度</td>
@@ -137,7 +137,7 @@ aclnnStatus aclnnCrypto(
         <td>tag (aclTensor*)</td>
         <td>输入/输出</td>
         <td>加解密使用的tag。</td>
-        <td>支持空Tensor，读密钥和aes-ctr-128加解密时可为空Tensor。</td>
+        <td>支持空Tensor，读密钥和AES-CTR-128加解密时可为空Tensor。</td>
         <td>UINT8</td>
         <td>ND</td>
         <td>任意维度</td>

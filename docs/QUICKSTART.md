@@ -98,7 +98,7 @@ bash build.sh --run_example add_example eager cust --vendor_name=custom --soc=${
 - <算子名>：add_example
 - <运行模式>：eager
 - <包模式>：cust
-- --vendor_name（可选）：vendor_name表示构建的自定义算子包名，默认名为custom
+- --vendor_name（可选）：--vendor_name表示构建的自定义算子包名，默认名为custom
 
 > **注意**：运行样例时需确保`--soc`参数与编译算子包时使用的`--soc`取值一致，否则可能报`error 161001`（如`aclnnXxxGetWorkspaceSize failed`）。如遇此错误，请回到[编译AddExample算子](#编译addexample算子)核对`--soc`取值后重新编译安装。
 
@@ -195,7 +195,7 @@ __aicore__ inline void AddExample<T>::Compute(int32_t progress)
 
   在`Init()`函数中、Tiling参数初始化之后（`pipe.InitBuffer`之前）添加打印语句，示例如下：
 
-  ```c++
+  ```cpp
   blockLength_ = tilingData->totalLength / AscendC::GetBlockNum();
   tileNum_ = tilingData->tileNum;
   tileLength_ = blockLength_ / tileNum_ / BUFFER_NUM;
@@ -209,7 +209,7 @@ __aicore__ inline void AddExample<T>::Compute(int32_t progress)
 
   该接口支持Dump指定Tensor的内容，同时支持打印自定义附加信息，比如当前行号等，详细介绍请参见《[Ascend C API](https://hiascend.com/document/redirect/CannCommunityAscendCApi)》中“算子调测API > DumpTensor”。
 
-  ```c++
+  ```cpp
   AscendC::LocalTensor<T> zLocal = outputQueueZ.DeQue<T>();
   // 打印zLocal Tensor信息
   DumpTensor(zLocal, 0, 128);
@@ -235,7 +235,7 @@ __aicore__ inline void AddExample<T>::Compute(int32_t progress)
     msprof --application="./test_aclnn_add_example"
     ```
 
-采集结果在项目`ops-ras/build/`目录，msprof命令执行完后会自动解析并导出性能数据结果文件，详细内容请参见[msprof](https://www.hiascend.com/document/detail/zh/mindstudio/82RC1/T&ITools/Profiling/atlasprofiling_16_0110.html#ZH-CN_TOPIC_0000002504160251)。
+采集结果在项目`ops-ras/build/`目录，msProf命令执行完后会自动解析并导出性能数据结果文件，详细内容请参见[msProf](https://www.hiascend.com/document/detail/zh/mindstudio/82RC1/T&ITools/Profiling/atlasprofiling_16_0110.html#ZH-CN_TOPIC_0000002504160251)。
 
 ## 四、算子验证
 
@@ -247,7 +247,7 @@ __aicore__ inline void AddExample<T>::Compute(int32_t progress)
 
 **修改输入/输出数据**：修改输入、输出的shape信息，以及初始化数据，构造相应的输入、输出Tensor。
 
-```c++
+```cpp
 int main() {
     // ... 初始化代码 ...
 

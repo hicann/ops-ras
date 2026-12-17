@@ -163,7 +163,7 @@ aclnnStatus aclnnMatmulAbftVerify(
           <ul>
             <li>默认值为0.001。</li>
             <li>A、B为BFLOAT16精度，推荐值为0.001。</li>
-            <li>A、B为FLOAT32，推荐值：0.00002</li>
+            <li>A、B为FLOAT32，推荐值：0.00002。</li>
             <li>使用小于推荐值的eMax会提高检出率，但是也可能会出现误检情况。</li>
             <li>在出现误报的时候，可以将eMax调大。</li>
           </ul>
@@ -215,7 +215,7 @@ aclnnStatus aclnnMatmulAbftVerify(
 
   返回aclnnStatus状态码，具体参见[aclnn返回码](../../../docs/zh/context/aclnn_return_code.md)。
 
-  第一阶段接口完成入参校验，出现以下场景时报错：
+  第一段接口完成入参校验，出现以下场景时报错：
 
   <table style="undefined;table-layout: fixed;width: 1030px"><colgroup>
   <col style="width: 250px">
@@ -307,7 +307,7 @@ beLen       = K * splitN
 align32(x)  = ceil(x / 32) * 32
 ```
 
-设`W`为user workspace首地址。在Kernel内，`W = AscendC::GetUserWorkspace(workspace)`；对于算子外部的device地址计算，当前实现等价于`W = (uint8_t *)workspace + 16 MiB`。
+设`W`为user workspace首地址。在Kernel内，`W = AscendC::GetUserWorkspace(workspace)`；对于算子外部的Device地址计算，当前实现等价于`W = (uint8_t *)workspace + 16 MiB`。
 
 以下偏移均相对`W`。令`S0 = 0`，每个张量的起始偏移为`Oi = align32(Si)`，结束位置为`Si+1 = Oi + 元素数 × 元素字节数`：
 
@@ -333,7 +333,7 @@ align32(x)  = ceil(x / 32) * 32
 M * (splitN + 1) * sizeof(float)
 ```
 
-AMean计算使用的常量因子`1/K`不占用workspace。tiling阶段按输入精度生成该scalar，kernel在首次计算AMean时直接用它初始化FT的L1内部缓冲区，因此该因子不能作为workspace中间结果拷出。
+AMean计算使用的常量因子`1/K`不占用workspace。tiling阶段按输入精度生成该scalar，Kernel在首次计算AMean时直接用它初始化FT的L1内部缓冲区，因此该因子不能作为workspace中间结果拷出。
 
 如果需要调试并拷出某个中间结果，应在算子执行完成且workspace尚未释放或复用时，从上表对应的`W + Oi`开始执行device-to-host拷贝，拷贝字节数为“元素数 × 元素字节数”。对外读取workspace属于调试能力，不是稳定的公开输出接口；布局发生变更时，以[matmul_abft_verify.cpp](../op_kernel/matmul_abft_verify.cpp)中`Workspace ABI`注释下的地址切分代码为准，该代码也是偏移计算的示例实现。
 

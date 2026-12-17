@@ -1,6 +1,6 @@
 # RAS类接口
 
-- [Ras类aclnn接口列表](op_api_list.md)
+- [RAS类aclnn接口列表](op_api_list.md)
 - [aclnnCrypto](../../reliability/crypto/docs/aclnnCrypto.md)
 - [aclnnMatmulAbftVerify](../../reliability/matmul_abft_verify/docs/aclnnMatmulAbftVerify.md)
 - [aclnnObfuscationCalculate](../../reliability/obfuscation_calculate/docs/aclnnObfuscationCalculate.md)
